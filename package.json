@@ -22,7 +22,7 @@
     "daisyui": "^4.12.10",
     "flowbite": "^2.4.1",
     "language-translate": "^2.2.5",
-    "nuxt": "^3.12.2",
+    "nuxt": "^3.21.11",
     "vue": "latest"
   }
 }
