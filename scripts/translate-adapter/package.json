@@ -1,0 +1,10 @@
+{
+  "name": "theme-basic-translate-adapter",
+  "private": true,
+  "version": "8.0.0",
+  "type": "module",
+  "dependencies": {
+    "google-translate-v9": "npm:@vitalets/google-translate-api@^9.2.1"
+  },
+  "exports": "./index.js"
+}

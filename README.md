@@ -59,7 +59,7 @@ docker run --name idatariver -d --restart=always --publish 3000:3000 -e NUXT_IDA
 
 ### Vercel
 
-This project is developed based on `Nuxt3` and can be directly deployed on platforms such as `Vercel`.
+This project uses Nuxt 4 and can be deployed on platforms such as Vercel. Use Node.js 22.24.0 to match the Docker build, then run `npm ci` and `npm run build`.
 
 If you have no deployment experience, you can choose [Quick Deployment Solution](https://docs.idatariver.com/guide/04.10.website.html).
 
