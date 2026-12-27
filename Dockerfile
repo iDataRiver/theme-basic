@@ -1,4 +1,4 @@
-ARG NODE_VERSION=22.5.1
+ARG NODE_VERSION=22.24.0
 
 FROM node:${NODE_VERSION}-slim as base
 
@@ -10,7 +10,7 @@ WORKDIR /src
 FROM base as build
 
 COPY --link package.json package-lock.json .
-RUN npm install
+RUN npm ci
 
 COPY --link . .
 
