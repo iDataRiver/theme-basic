@@ -1,4 +1,4 @@
-import CryptoJS from 'crypto-js';
+import { md5Hex } from '#shared/signature'
 
 const wrapMapi = async (event) => {
   const mapis = [
@@ -12,7 +12,7 @@ const wrapMapi = async (event) => {
 
   const purePath = event.path.split('?')[0]
   const isMapi = mapis.includes(purePath)
-  const config = useRuntimeConfig()
+  const config = useRuntimeConfig(event)
 
   if (isMapi) {
     const requestOptions = {
@@ -40,7 +40,7 @@ const wrapMapi = async (event) => {
     }
 
     event.idatariverReq = {
-      url: `${config.public.idatariverServer}${event.path}`.replace('/api/', '/mapi/').replace('//', '/'),
+      url: `${config.public.idatariverServer.replace(/\/+$/, '')}${event.path.replace(/^\/api\//, '/mapi/')}`,
       requestOptions: requestOptions,
     }
 
@@ -53,12 +53,19 @@ const wrapMapi = async (event) => {
 
     // prevent cacheKey too long, then cacheKey maybe invalid.
     if (event.idatariverReq.cacheKey) {
-      event.idatariverReq.cacheKey = CryptoJS.MD5(event.idatariverReq.cacheKey).toString().toUpperCase()
+      event.idatariverReq.cacheKey = md5Hex(event.idatariverReq.cacheKey)
     }
 
   }
 }
 
 export default defineEventHandler(async (event) => {
+  if (!event.path.startsWith('/api/')) {
+    const { i18n } = useRuntimeConfig(event).public
+    // The Worker URL keeps the public origin even behind a preview proxy.
+    i18n.baseUrl ||= event.context.cloudflare?.url?.origin || getRequestURL(event).origin
+    updateSiteConfig(event, { url: i18n.baseUrl })
+    return
+  }
   await wrapMapi(event)
 })

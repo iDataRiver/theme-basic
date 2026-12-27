@@ -45,6 +45,20 @@ For developers, you can read [Merchant Open API](https://docs.idatariver.com/gui
 
 ## Deploy
 
+### Cloudflare Workers
+
+Connect the repository to Workers Builds. Use the repository root and Node.js 22.24.0.
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build:cf` |
+| Deploy command | `npm run deploy:cf -- --name <your-worker-name>` |
+| Runtime secret | `NUXT_IDATARIVER_MERCHANT_SECRET` with your merchant deployment key |
+
+Replace the placeholder with the Worker name shown in Cloudflare. Store the key in the Worker's runtime secrets and keep it out of Git. Localized SEO links use the request origin by default. Set `NUXT_PUBLIC_I18N_BASE_URL` to use a fixed site URL.
+
+For local testing, run `npm ci` and `npm run build:cf`. Put a test key in `.dev.vars` at the repository root and run `npm run preview:cf -- --env-file .dev.vars`. To check the deployment bundle without publishing, run `npm run deploy:cf -- --dry-run`. Nitro generates `.output/server/wrangler.json` and binds the static assets directory.
+
 ### Docker
 
 #### Download Image

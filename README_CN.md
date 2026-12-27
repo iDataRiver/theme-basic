@@ -47,6 +47,20 @@
 
 ## 部署
 
+### 使用 Cloudflare Workers 部署
+
+在 Workers Builds 中连接仓库，使用项目根目录和 Node.js 22.24.0。
+
+| 设置 | 值 |
+| --- | --- |
+| 构建命令 | `npm run build:cf` |
+| 部署命令 | `npm run deploy:cf -- --name <你的 Worker 名称>` |
+| 运行时 Secret | `NUXT_IDATARIVER_MERCHANT_SECRET`，填写商户部署密钥 |
+
+请把名称占位符替换为 Cloudflare 控制台中的 Worker 名称。部署密钥应保存在 Worker 的运行时变量和机密设置中，请勿提交到仓库。多语言 SEO 链接默认使用当前请求的域名，可用 `NUXT_PUBLIC_I18N_BASE_URL` 指定固定站点地址。
+
+本地先运行 `npm ci` 和 `npm run build:cf`。在根目录的 `.dev.vars` 中设置测试密钥后，可用 `npm run preview:cf -- --env-file .dev.vars` 预览。运行 `npm run deploy:cf -- --dry-run` 可检查打包结果，不会发布。Nitro 自动生成 `.output/server/wrangler.json` 并绑定静态资源目录。
+
 ### 使用Docker部署
 
 #### 下载镜像

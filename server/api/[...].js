@@ -1,21 +1,4 @@
-import CryptoJS from 'crypto-js';
-
-export const encryptReq = (path, ts, secret) => {
-  let payload = {
-    _t: ts,
-    secret: secret,
-    path: path,
-  }
-
-  const sortedKeys = Object.keys(payload).sort()
-  let signStr = ''
-  for (let index = 0; index < sortedKeys.length; index++) {
-    const key = sortedKeys[index];
-    const value = typeof payload[key] === 'object' ? key : payload[key]
-    signStr = `${signStr}${key}=${value}`
-  }
-  return CryptoJS.MD5(signStr).toString().toUpperCase()
-}
+import { requestSignature } from '#shared/signature'
 
 const isValidSign = (event) => {
   try {
@@ -29,9 +12,9 @@ const isValidSign = (event) => {
     }
     const raw = sign.split(':')[1]
 
-    const config = useRuntimeConfig()
+    const config = useRuntimeConfig(event)
 
-    const correctSign = encryptReq(event.path.split('?')[0], ts, config.public.apiEncryptKey)
+    const correctSign = requestSignature(event.path.split('?')[0], ts, config.public.apiEncryptKey)
     return raw === correctSign
   } catch (error) {
     console.error(error)
@@ -43,7 +26,7 @@ const dealPayOrder = async (event, res) => {
   const code = res.code
   const locale = getQuery(event).locale
   const redirectUrl = getQuery(event).redirectUrl
-  const config = useRuntimeConfig()
+  const config = useRuntimeConfig(event)
 
   if (code == 0) {
     if (res.result && res.result.payUrl) {

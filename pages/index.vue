@@ -6,7 +6,8 @@ const themeId = merchantInfo.website ? merchantInfo.website.theme : '1'
 const seoInit = (infoObj) => {
   const info = isRef(infoObj) ? infoObj.value : infoObj
   if (isNotEmptyObj(info)) {
-    const url = useRequestURL().href
+    const request = useRequestURL()
+    const url = new URL(request.pathname + request.search, useRuntimeConfig().public.i18n.baseUrl).href
     const title = nameI18n(locale, info)
     let description = descI18n(locale, info).replace(/[\r\n]/g, ' ')
     //const logo = info.logo || 'https://docs.idatariver.com/logo.png'

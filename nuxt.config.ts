@@ -1,6 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   srcDir: '.',
+  compatibilityDate: '2025-09-01',
   devtools: { enabled: true },
   runtimeConfig: {
     idatariverMerchantSecret: '',
@@ -24,6 +25,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   nitro: { // 性能优化
     compressPublicAssets: true,
+    cloudflare: { nodeCompat: true, deployConfig: true },
   },
   i18n: {
     vueI18n: '../i18n.config.ts',

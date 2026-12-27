@@ -4,6 +4,9 @@
   "type": "module",
   "scripts": {
     "build": "nuxt build",
+    "build:cf": "nuxt build --target cloudflare-module",
+    "preview:cf": "wrangler dev --config .output/server/wrangler.json",
+    "deploy:cf": "wrangler deploy --config .output/server/wrangler.json --keep-vars",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
@@ -11,12 +14,12 @@
     "translate": "translate"
   },
   "dependencies": {
+    "@noble/hashes": "^2.5.1",
     "@nuxt/image": "^2.2.1",
     "@nuxtjs/i18n": "^10.8.0",
     "@nuxtjs/sitemap": "^9.4.1",
     "@nuxtjs/tailwindcss": "^6.14.0",
     "@tailwindcss/typography": "^0.5.13",
-    "crypto-js": "^4.2.0",
     "daisyui": "^4.12.10",
     "flowbite": "^2.4.1",
     "nuxt": "^4.7.1",
@@ -42,8 +45,8 @@
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
   },
   "devDependencies": {
-    "@types/crypto-js": "^4.2.2",
     "@vitalets/google-translate-api": "file:scripts/translate-adapter",
-    "language-translate": "^2.2.5"
+    "language-translate": "^2.2.5",
+    "wrangler": "^4.177.0"
   }
 }
