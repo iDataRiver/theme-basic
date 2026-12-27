@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  srcDir: '.',
   devtools: { enabled: true },
   runtimeConfig: {
     idatariverMerchantSecret: '',
@@ -17,7 +18,6 @@ export default defineNuxtConfig({
   modules: [
     '@nuxtjs/tailwindcss',
     '@nuxtjs/i18n',
-    '@nuxtjs/robots',
     '@nuxtjs/sitemap',
     '@nuxt/image',
   ],
@@ -27,7 +27,6 @@ export default defineNuxtConfig({
   },
   i18n: {
     vueI18n: '../i18n.config.ts',
-    bundle: { optimizeTranslationDirective: false },
     locales: [
       { code: 'en', language: 'en' },
       { code: 'es', language: 'es' },  // 西班牙语
@@ -56,10 +55,10 @@ export default defineNuxtConfig({
       alwaysRedirect: true,
     }
   },
-  robots: {
-    configPath: './robots.config.ts',
-  },
-  site: {
+  sitemap: {
     autoLastmod: true,
+    // Keep the existing /<locale>-sitemap.xml URLs.
+    sitemapsPathPrefix: false,
+    sitemaps: { sitemap: { includeAppSources: true } },
   },
 })

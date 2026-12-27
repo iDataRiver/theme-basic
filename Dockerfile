@@ -10,6 +10,7 @@ WORKDIR /src
 FROM base as build
 
 COPY --link package.json package-lock.json .
+COPY --link scripts/translate-adapter ./scripts/translate-adapter
 RUN npm ci
 
 COPY --link . .

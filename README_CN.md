@@ -61,7 +61,7 @@ docker run --name idatariver -d --restart=always --publish 3000:3000 -e NUXT_IDA
 
 ### 使用Vercel部署
 
-本项目基于`Nuxt3`开发，可在如`Vercel`这类主流的网站托管平台上直接部署上线。
+本项目基于 Nuxt 4 开发，可在 Vercel 等平台上部署。建议使用与 Docker 构建一致的 Node.js 22.24.0，依次运行 `npm ci` 和 `npm run build`。
 
 如果你没有任何部署经验，可选择[快速部署方案](https://docs.idatariver.com/zh/guide/04.10.website.html)。
 

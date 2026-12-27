@@ -1,10 +1,6 @@
 <script setup>
 // https://i18n.nuxtjs.org/guide/seo
-const head = useLocaleHead({
-  dir: true,
-  key: 'id',
-  seo: true,
-})
+const head = useLocaleHead()
 
 useHead({
   meta: [
